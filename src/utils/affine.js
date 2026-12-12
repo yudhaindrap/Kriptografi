@@ -19,14 +19,19 @@ function modInverse(a, m) {
  * Mendukung karakter ASCII dan deteksi kunci otomatis
  */
 export function affineProcess(text, a, b, isDecrypt = false) {
-    const valA = parseInt(a);
-    const valB = parseInt(b);
+    const valA = Number.parseInt(a, 10);
+    const valB = Number.parseInt(b, 10);
 
-    if (gcd(valA, M) !== 1) {
+    if (!Number.isInteger(valA) || !Number.isInteger(valB)) {
+        throw new Error("Kunci A dan B harus berupa bilangan bulat.");
+    }
+
+    if (gcd(Math.abs(valA), M) !== 1) {
         throw new Error(`Kunci 'a' (${valA}) harus relatif prima dengan ${M}. Cobalah angka ganjil yang bukan kelipatan 5 atau 19.`);
     }
 
     const aInv = modInverse(valA, M);
+    const normalizedB = ((valB % M) + M) % M;
     
     return text.split("").map(char => {
         const x = CHARSET.indexOf(char);
@@ -34,10 +39,10 @@ export function affineProcess(text, a, b, isDecrypt = false) {
 
         if (!isDecrypt) {
             // Enkripsi: (a*x + b) mod M
-            return CHARSET[(valA * x + valB) % M];
+            return CHARSET[((valA * x + normalizedB) % M + M) % M];
         } else {
             // Dekripsi: a^-1 * (x - b) mod M
-            return CHARSET[(((aInv * (x - valB)) % M) + M) % M];
+            return CHARSET[(((aInv * (x - normalizedB)) % M) + M) % M];
         }
     }).join("");
 }
@@ -47,13 +52,11 @@ export function affineProcess(text, a, b, isDecrypt = false) {
  */
 export function affineBruteForce(ciphertext) {
     const results = [];
-    const possibleA = [1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25]; // Koprima dengan 26
-    
-    possibleA.forEach(a => {
-        for (let b = 0; b < 26; b++) {
-            // Simulasi dekripsi ringan untuk setiap kombinasi
-            // ... (logika dekripsi)
+    for (let a = 1; a < M; a += 1) {
+        if (gcd(a, M) !== 1) continue;
+        for (let b = 0; b < M; b += 1) {
+            results.push({ a, b, text: affineProcess(ciphertext, a, b, true) });
         }
-    });
+    }
     return results;
 }
