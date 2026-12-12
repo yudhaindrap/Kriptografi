@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { 
   Grid3X3, 
   Key, 
@@ -25,7 +25,7 @@ export default function PlayfairCard({ mode }) {
     if (!key) return null;
     try {
       return generateMatrix5x5(key);
-    } catch (e) {
+    } catch {
       return null;
     }
   }, [key]);

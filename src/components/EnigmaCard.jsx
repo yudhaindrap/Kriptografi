@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { 
   Settings, 
   Cpu, 
@@ -42,7 +42,7 @@ export default function EnigmaCard() {
         reflectorKey
       });
       setResult(output);
-    } catch (err) {
+    } catch {
       setError("Konfigurasi Enigma tidak valid. Periksa pasangan plugboard Anda.");
     }
   };

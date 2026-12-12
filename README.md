@@ -1,4 +1,25 @@
-# React + Vite
+# KRYPTO.
+
+Kalkulator kriptografi klasik berbasis React dan Vite. Aplikasi ini mendukung Vigenere, Affine, Playfair, Hill, dan Enigma, termasuk mode enkripsi/dekripsi dan validasi kunci.
+
+## Menjalankan aplikasi
+
+```bash
+npm install
+npm run dev
+```
+
+## Validasi
+
+```bash
+npm run lint
+npm run test:crypto
+npm run build
+```
+
+> Catatan: Playfair menggunakan alfabet 5x5 (J digabung dengan I) dan dapat menambahkan filler X/Q saat enkripsi. Hasil dekripsi perlu dibaca dengan memperhatikan filler tersebut.
+
+## Teknologi
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 

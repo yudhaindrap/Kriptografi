@@ -1,6 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { motion } from "framer-motion";
-import { Home, Calculator, BookOpen, User } from "lucide-react";
+import { Home, Calculator, User } from "lucide-react";
 
 export default function Navbar() {
   const location = useLocation();

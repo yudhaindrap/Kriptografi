@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Settings2, Lock, Unlock, Zap, ChevronRight } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Lock, Unlock, Zap } from "lucide-react";
 
 // Import Cards
 import VigenereCard from "../components/VigenereCard";
